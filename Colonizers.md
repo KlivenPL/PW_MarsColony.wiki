@@ -6,12 +6,14 @@ Colonizers are those who build and manage your colony.
 Your only role is to show them a way.  
   
 You start your game with 3 colonizers.  
-Each of them have their basic properties and needs, such as
+Each of them have their basic properties:
 * Efficiency
-* Space
-* Happiness
-* Hunger
 * HP
+
+and needs:
+* Hunger
+* Space
+* Comfort
 
 In order to keep your colony alive, you have to take care of them.  
 **Otherwise you loose.**  
