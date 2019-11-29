@@ -5,7 +5,8 @@
 ## **For Gamers**  
 * [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
 * [Structures](https://github.com/KlivenPL/PW_MarsColony/wiki/Structures)  
-* [Resources]()  
+* [Placeables](https://github.com/KlivenPL/PW_MarsColony/wiki/Placeables)  
+* [Resources](https://github.com/KlivenPL/PW_MarsColony/wiki/Resources)  
 
 ## **For Programmers**  
 * [Classes]()  
