@@ -7,8 +7,9 @@ Your only role is to show them a way.
   
 You start your game with 3 colonizers.  
 Each of them have their basic properties:
-* Efficiency
 * HP
+* Efficiency
+* Oxygen loss
 
 and needs:
 * Hunger
