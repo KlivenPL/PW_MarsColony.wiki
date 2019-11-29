@@ -9,7 +9,7 @@ You start your game with 3 colonizers.
 Each of them have their basic properties:
 * HP
 * Efficiency
-* Oxygen loss
+* Oxygen usage
 
 and needs:
 * Hunger
