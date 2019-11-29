@@ -4,7 +4,7 @@
 
 ## **For Gamers**  
 * [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
-* [Structures]()  
+* [Structures](https://github.com/KlivenPL/PW_MarsColony/wiki/Structures)  
 * [Resources]()  
 
 ## **For Programmers**  
