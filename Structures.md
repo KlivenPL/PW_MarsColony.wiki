@@ -12,4 +12,4 @@ Each structure has it's own stats:
 * Efficiency
 * Oxygen loss
 
-Buildings will decay over time. If their HP reaches 0, they collapse 
+Buildings will decay over time. If their HP reaches 0, they collapse causing a massive oxygen leak.
