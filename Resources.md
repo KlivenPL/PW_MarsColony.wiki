@@ -1,4 +1,6 @@
 # Resources
+> ### Access to natural resources can become a question of survival for many states.
+
 **Resources** are fundamental building components of your Colony.
 
 Some of them are necessary to live, other are used to craft and repair [Equipment](https://github.com/KlivenPL/PW_MarsColony/wiki/Equipment).
