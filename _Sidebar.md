@@ -3,7 +3,7 @@
 ## [Home](https://github.com/KlivenPL/PW_MarsColony/wiki)
 
 ## **For Gamers**  
-* [Colonizers]()  
+* [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
 * [Structures]()  
 * [Resources]()  
 
