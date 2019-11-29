@@ -1,6 +1,6 @@
-## **Wiki**
+# **Wiki**
 
-### [Home](https://github.com/KlivenPL/PW_MarsColony/wiki)
+## [Home](https://github.com/KlivenPL/PW_MarsColony/wiki)
 
 ## **For Gamers**  
 * [Colonizers]()  
