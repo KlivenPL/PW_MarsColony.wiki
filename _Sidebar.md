@@ -2,16 +2,16 @@
 
 ## [Home](https://github.com/KlivenPL/PW_MarsColony/wiki)
 
-## **For Gamers**  
+## **The idea**  
 * [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
 * [Structures](https://github.com/KlivenPL/PW_MarsColony/wiki/Structures)  
 * [Equipment](https://github.com/KlivenPL/PW_MarsColony/wiki/Equipment)  
 * [Resources](https://github.com/KlivenPL/PW_MarsColony/wiki/Resources)  
 
-## **For Programmers**  
+## **The code**  
 * [Classes]()  
 * [Actions]()  
 
-## **For Testers**  
+## **Testing**  
 * [Automatic tests]()  
 * [Database tests]()  
