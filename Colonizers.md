@@ -1,5 +1,5 @@
 # Colonizers
-> ### It all starts with people.  
+> ### It all starts with the people.  
 
 Without them your colony would be cold and dead, as Mars is.
 Colonizers are those who build and manage your colony.  
