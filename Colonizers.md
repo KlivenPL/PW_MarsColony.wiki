@@ -17,7 +17,7 @@ and needs:
 * Comfort
 
 In order to keep your colony alive, you have to take care of them.  
-**Otherwise you loose.**  
+**Otherwise you lose.**  
   
 There are 3 basic classes of Colonizers
 * Engineer
