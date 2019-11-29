@@ -1,9 +1,12 @@
-# **Mars Colony wiki page**
+# **Welcome to Mars Colony wiki**
 ## About
-Mars colony is an oversimplified Mars base building simulator.  
+
+
+Mars colony is an oversimplified Mars base building simulator written in C#.  
 It allows you to create and manage your own colony on the Red Planet.
+
 ---
 ### Get started now!
-* [I am a player]()
-* [I am a programmer]()
-* [I am a tester]()
+* [I am a player](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)
+* [I am a programmer](https://github.com/KlivenPL/PW_MarsColony/wiki/Classes)
+* [I am a tester](https://github.com/KlivenPL/PW_MarsColony/wiki/AutomaticTests)
