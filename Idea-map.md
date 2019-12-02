@@ -1,3 +1,4 @@
+# Idea Map
 Colony to survive, has to work like a one big organism. 
 
 Everything is related to itself and depends on each other.
