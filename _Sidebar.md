@@ -2,20 +2,21 @@
 
 ## [Home](https://github.com/KlivenPL/PW_MarsColony/wiki)
 
-## **The idea**  
+# **The idea**  
 * [Idea map](https://github.com/KlivenPL/PW_MarsColony/wiki/Idea-map)
 * [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
 * [Structures](https://github.com/KlivenPL/PW_MarsColony/wiki/Structures)  
 * [Equipment](https://github.com/KlivenPL/PW_MarsColony/wiki/Equipment)  
 * [Resources](https://github.com/KlivenPL/PW_MarsColony/wiki/Resources)  
 
-## **The code**  
+# **The code**  
 ### General
 * [Extensibility](https://github.com/KlivenPL/PW_MarsColony/wiki/Extensibility)  
 * [Code Logical Map](https://github.com/KlivenPL/PW_MarsColony/wiki/Code-Logical-map)
 ### Classes
 * [Registrator](https://github.com/KlivenPL/PW_MarsColony/wiki/Registrator)  
 * [Actions](https://github.com/KlivenPL/PW_MarsColony/wiki/Actions)  
+* [Stats and Affectors](https://github.com/KlivenPL/PW_MarsColony/wiki/Stats-ans-Stats-Affectors)
 
 ## **Testing**  
 * [Automatic tests]()  
