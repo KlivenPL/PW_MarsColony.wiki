@@ -21,8 +21,10 @@ private static World GenerateNewWorldProcedure (ref string res) {
 }
 ```
 As you can see, Actions are actually two separate methods - **Action Requirement** and **Action Procedure**  
-* **Action Requirement** checks if given action can be executed (in *business* and *technical* terms). **It is not required** for the Action to work. If not provided, **it "returns" true by default**.
-* **Action Procedure** is an Action itself.  
+* **Action Requirement** checks if given action can be executed (in *business* and *technical* terms). **It is not required** for the Action to work. If not provided, **it "returns" true by default**. It must be marked with **ActionRequirement** attribute.
+* **Action Procedure** is an Action itself.  It must be marked with **ActionProcedure** attribute.
+
+Both attributes must have same AvailableActions enum assigned to them.
 
 Example above is a static action, that does not take any parameters (except `ref string res` parameter, **that every ActionRequirement and ActionProcedure must have as the first parameter**)
 
@@ -66,29 +68,41 @@ private bool BuildStructureSimpleShelterRequirement (ref string res) {
 }
 
 [ActionProcedure(AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless, typeof(Engineer))]
-private Structure BuildStructureSimpleShelterProcedure (ref string res) {
-	return new Structure {[ActionRequirement(AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless)]
-private bool BuildStructureSimpleShelterRequirement (ref string res) {
-	return IsAlive && this.Stats.Efficiency >= 25f;
-}
-
-[ActionProcedure(AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless, typeof(Engineer))]
+/* Engineer is IActionHandler and becomes a Handler in this Action (because of typeof(Engineer)) */
 private Structure BuildStructureSimpleShelterProcedure (ref string res) {
 	return new Structure {
-		Name = "SimpleShelter",
-		BaseColonizerStatsAffect = new Business.Colonizers.ColonizerStats(0, 0, 0, 0, 10f),
-		DeltaDayColonizerStatsAffect = default,
-		BaseColonyStatsAffect = new Business.Stats.ColonyStats(0, 0, 1, 0),
-		DeltaDayColonyStatsAffect = default,
-		Stats = new StructureStats(50, 100)
-	};
-}
-		Name = "SimpleShelter",
-		BaseColonizerStatsAffect = new Business.Colonizers.ColonizerStats(0, 0, 0, 0, 10f),
-		DeltaDayColonizerStatsAffect = default,
-		BaseColonyStatsAffect = new Business.Stats.ColonyStats(0, 0, 1, 0),
-		DeltaDayColonyStatsAffect = default,
-		Stats = new StructureStats(50, 100)
+		(...)
 	};
 }
 ```
+**Handler** (stated by non-static Action and `typeof(Engineer)`) is an instance that implements **IActionHandler**.
+
+Every handler is able to perform specific Actions, returned in implemented `GetAvailableActions` collection of `AvailableActions` enum: 
+```C#
+// Engineer.cs
+public override AvailableActions[] GetAvailableActions () {
+    // return all available Actions for IActionHandler here
+    return base.GetAvailableActions().Concat(new AvailableActions[] {
+	AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless,
+    }).ToArray();
+}
+```
+## Calling Actions
+Static actions are called like this:
+``` C#
+ColonyActions.ExecuteAction<World>(AvailableActions.GenerateNewWorld_Static_User_Paramless, null);
+// World is the return type of the Action. Use object if no return type provided.
+```
+Where Handler-based actions are called like this:
+``` C#
+ColonyActions.ExecuteAction<Engineer>(AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless, engineerInstance);
+// Calls BuildStructureSimpleShelter Action on the given Engineer. Handler-based actions cannot have different return type, than the given Handler itself.
+```
+## Why would I use Actions?!
+ColonyAction class can automatically detect which Actions are available to perform in given circumstances of the simulation.
+
+To get all currently available Actions just use: 
+* `ColonyActions.GetAvailableActions()` for all static and handler-based Actions
+* `ColonyActions.GetAvailableActions(IAcitonHandler handler)` to get Actions for specific Handler.
+
+ColonyActions uses **ActionRequirement** to determine if given Action is currently available. If Action is Handler based it checks if Handler exists and `IsActive` flag implemented from `IActionHandler`.
