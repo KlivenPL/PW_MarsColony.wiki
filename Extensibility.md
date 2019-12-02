@@ -1,6 +1,6 @@
-## Concept
+## Extensibility
 
-Simulator itself does not have any rendering engine. It's bare code that calculates Colony stats over time in given circumstances.
+Simulator itself does not have any rendering engine. It's bare code that calculates Colony stats over time in given circumstances. That said, as a programmer you can make it look however you only want to.
 
 Code itself is written in such a way, to be as extendible, as possible with little effort to add new features.
 
