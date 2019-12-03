@@ -17,6 +17,7 @@
 * [Registrator](https://github.com/KlivenPL/PW_MarsColony/wiki/Registrator)  
 * [Actions](https://github.com/KlivenPL/PW_MarsColony/wiki/Actions)  
 * [Stats and Affectors](https://github.com/KlivenPL/PW_MarsColony/wiki/Stats-ans-Stats-Affectors)
+* [Simulator](https://github.com/KlivenPL/PW_MarsColony/wiki/Simulator)
 
 ## **Testing**  
 * [Automatic tests]()  
