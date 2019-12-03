@@ -4,34 +4,41 @@ In the beginning, we have to be in some Context to start simulation.
 So there it is:
 ```C#
 public class ColonyContext {
-	(...)
-	internal Action OnUnload { get; set; }
-
-	public Turn Turn { get; internal set; }
-	public World.World World { get; internal set; } = null;
-	public List<Colonizer> Colonizers { get; internal set; } = new List<Colonizer>();
-	public static bool IsInitalized {
-		get {
-			(...)
-		}
-	}
-
-	public static void Load (FileInfo file) {
-		(...)
-	}
-
-	public static void Create () {
-		(...)
-		KLogger.Log.Quiet("ColonyContext created successfully.");
-	}
-
-        public void Save (FileInfo file){
-                (...)
+    private static ColonyContext _current = null;
+    public static ColonyContext Current {
+        get {
+            (...)
         }
+    }
+    private ColonyContext () { }
+    internal Action OnUnload { get; private set; }
+    internal void RegisterOnUnloadReciever (Action action) {
+        OnUnload += action;
+    }
 
-	public void Unload () {
-                (...)
-	}
+    public Turn Turn { get; private set; }
+    private World.World _world = null;
+    public World.World World {
+        (...)
+    }
+    public List<Colonizer> Colonizers { get; private set; } = new List<Colonizer>();
+    public static bool IsInitalized {
+        get {
+            return _current != null;
+        }
+    }
+
+    public static void Load (FileInfo file) {
+        (...)
+    }
+
+    public static void Create (World.World world = null) {
+        (...)
+    }
+
+    public void Unload () {
+        (...)
+    }
 }
 ```
 
