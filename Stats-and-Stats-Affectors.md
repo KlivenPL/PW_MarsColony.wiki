@@ -5,36 +5,25 @@ Sometimes we want out Stats to be affected by many objects in simulation. We can
 First let's see ColonyStats:
 ```C#
 public struct ColonyStats : IStats {
-	public float Oxygen { get; set; }
-	public int Population { get; set; }
-	public int PopulationLimit { get; set; }
-	public int Food { get; set; }
+    public float Oxygen { get; private set; }
+    public int Population { get; private set; }
+    public int PopulationLimit { get; private set; }
+    public int Food { get; private set; }
 
-	public ColonyStats (float oxygen, int population, int populationLimit, int food) {
-		Oxygen = oxygen;
-		Population = population;
-		PopulationLimit = populationLimit;
-		Food = food;
-	}
+    public ColonyStats (float oxygen, int population, int populationLimit, int food) {
+        Oxygen = oxygen;
+        Population = population;
+        PopulationLimit = populationLimit;
+        Food = food;
+    }
 
-	public IStats Add (IStats other) {
-		if (other.GetType().IsEquivalentTo(typeof(ColonyStats)) == false) {
-			KLogger.Log.Error($"Cannot add ColonyStats to {other.GetType()}");
-			return null;
-		}
-		var otherColStats = (ColonyStats)other;
-		return new ColonyStats {
-			Oxygen = Oxygen + otherColStats.Oxygen,
-			Population = Population + otherColStats.Population,
-			PopulationLimit = PopulationLimit + otherColStats.PopulationLimit,
-			Food = Food + otherColStats.Food,
-		};
-	}
-	
-	public static ColonyStats operator + (ColonyStats a, ColonyStats b) {
-		var add = a.Add(b);
-		return (ColonyStats)add;
-	}
+    public IStats Add (IStats other) {
+        (...)
+    }
+    public static ColonyStats operator + (ColonyStats a, ColonyStats b) {
+        var add = a.Add(b);
+        return (ColonyStats)add;
+    }
 }
 ```
 ColonyStats implement IStats, so they must have Add method.
@@ -44,22 +33,30 @@ ColonyStats implement IStats, so they must have Add method.
 Now let's see the Structure class:
 
 ```C#
- public class Structure : Registrator, IDestructable, IColonizerStatsAffector, IColonyStatsAffector, IOnFirstTurnStartedRec {
-	public bool IsAlive { get { return Stats.HP > 0; } }
-	public Action Destroy => () => {
-		Unregister();
-	};
-	public StructureStats Stats { get; internal set; }
+public class Structure : Registrator, IDestructable, IColonizerStatsAffector, IColonyStatsAffector, IOnFirstTurnStartedRec {
+    public bool IsAlive => Stats.HP > 0;
+    public Action Destroy => () => {
+        Unregister();
+    };
+    public StructureStats Stats { get; private set; }
+    public ColonizerStats BaseColonizerStatsAffect { get; private set; }
+    public ColonizerStats DeltaDayColonizerStatsAffect { get; private set; }
+    public ColonyStats BaseColonyStatsAffect { get; private set; }
+    public ColonyStats DeltaDayColonyStatsAffect { get; private set; }
 
-	public ColonizerStats BaseColonizerStatsAffect { get; internal set; }
+    internal Structure (string name, StructureStats stats, ColonyStats baseColonyStatsAffect,
+    ColonyStats deltaDayColonyStatsAffect, ColonizerStats baseColonizerStatsAffect, ColonizerStats deltaDayColonizerStatsAffect) {
+        Name = name;
+        Stats = stats;
+        BaseColonyStatsAffect = baseColonyStatsAffect;
+        DeltaDayColonyStatsAffect = deltaDayColonyStatsAffect;
+        BaseColonizerStatsAffect = baseColonizerStatsAffect;
+        DeltaDayColonizerStatsAffect = deltaDayColonizerStatsAffect;
+    }
 
-	public ColonizerStats DeltaDayColonizerStatsAffect { get; internal set; }
-
-	public ColonyStats BaseColonyStatsAffect { get; internal set; }
-
-	public ColonyStats DeltaDayColonyStatsAffect { get; internal set; }
-	
-	(...)	
+    public void OnFirstTurnStarted () {
+        Register();
+    }
 }
 ```
 Class `Structure` implements IColonizerStatsAffector and IColonyStatsAffector, so every Structure (registered by [Registrator](https://github.com/KlivenPL/PW_MarsColony/wiki/Registrator)) can have affect on Colonizer and Colony Stats.
@@ -68,29 +65,28 @@ It is enough to modify `Base(...)StatsAffect` and `DeltaDay(...)StatsAffect` and
 
 For example this Engineer:
 ```C#
-var spawnedColonizer = new Engineer {
-// ColonyStats constructor:  public ColonyStats (float oxygen, int population, int populationLimit, int food)
-	BaseColonyStatsAffect = new Business.Stats.ColonyStats(0, 1, 0, 0),
-	DeltaDayColonyStatsAffect = new Business.Stats.ColonyStats(-1, 0, 0, -2000),
-	(...)
-};
+var spawnedColonizer = new Engineer(
+    baseColonyStatsAffect: new Business.Stats.ColonyStats(0, 1, 0, 0),
+    deltaDayColonyStatsAffect: new Business.Stats.ColonyStats(-1, 0, 0, (int)(-2000 * KRandom.Float(0.8f, 1.2f))),
+    (...)
+);
 ```
-increases Base Colony's population by 1, and then on Every Turn decreases the Colony's Oxygen by 1 and Colony's Food by 2000 (kcal).
+increases Base Colony's population by 1, and then on Every Turn decreases the Colony's Oxygen by 1 and Colony's Food by +- 2000 (kcal).
 
 ### How "automagic" Stats addition is happening?
 Look at this piece of code:
 ```C#
 // AffectorsManager.cs
 internal ColonyStats GetTotalColonyStats (out ColonyStats baseAffect, out ColonyStats deltaDayAffect) {
-	baseAffect = new ColonyStats();
-	deltaDayAffect = new ColonyStats();
+    baseAffect = new ColonyStats();
+    deltaDayAffect = new ColonyStats();
 
-	foreach (var affector in colonyStatsAffectors) {
-		baseAffect = (ColonyStats)baseAffect.Add(affector.BaseColonyStatsAffect);
-		deltaDayAffect = (ColonyStats)deltaDayAffect.Add(affector.DeltaDayColonyStatsAffect);
+    foreach (var affector in colonyStatsAffectors) {
+        baseAffect = (ColonyStats)baseAffect.Add(affector.BaseColonyStatsAffect);
+        deltaDayAffect = (ColonyStats)deltaDayAffect.Add(affector.DeltaDayColonyStatsAffect);
 
-	}
-	return (ColonyStats)baseAffect.Add(deltaDayAffect);
+    }
+    return (ColonyStats)baseAffect.Add(deltaDayAffect);
 }
 ```
 `GetTotalColonyStats()` iterates through all ColonyAffectors and sums up all the affects.
