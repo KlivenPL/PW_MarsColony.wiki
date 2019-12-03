@@ -24,4 +24,4 @@
 * [KLogger](https://github.com/KlivenPL/PW_MarsColony/wiki/KLogger)
 # **Testing**  
 * [Simplified Gameplay](https://github.com/KlivenPL/PW_MarsColony/wiki/Simplified-Gameplay)  
-* [Database tests]()  
+* [Testing features](https://github.com/KlivenPL/PW_MarsColony/wiki/Testing-features)  
