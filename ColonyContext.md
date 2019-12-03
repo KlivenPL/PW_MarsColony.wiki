@@ -22,11 +22,7 @@ public class ColonyContext {
         (...)
     }
     public List<Colonizer> Colonizers { get; private set; } = new List<Colonizer>();
-    public static bool IsInitalized {
-        get {
-            return _current != null;
-        }
-    }
+    public static bool IsInitalized => _current != null;
 
     public static void Load (FileInfo file) {
         (...)
