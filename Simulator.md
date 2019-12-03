@@ -3,22 +3,32 @@ As the Mars Colony is a *simulation* it need a *simulator* to *simulate* it.
 
 ```C#
 public class Simulator {
-(...)
-	internal Simulator () { }
-	internal AffectorsManager affectorsManager = new AffectorsManager();
+    internal Simulator () { }
+    private static Simulator _current;
+    internal AffectorsManager affectorsManager = new AffectorsManager();
+    public static Simulator Current {
+        get {
+            (...)
+        }
+    }
 
-	internal Action OnNextTurnStarted { get; set; }
-	internal Action OnFirstTurnStarted { get; set; }
+    internal Action OnNextTurnStarted { get; private set; }
+    internal Action OnFirstTurnStarted { get; private set; }
 
-	public void NextTurn () {
-		var currTurn = ColonyContext.Current.Turn;
-		affectorsManager.GetTotalColonyStats(out ColonyStats baseStats, out ColonyStats deltaDayStats);
-		currTurn.PrevDeltaDayColonyStats = currTurn.DeltaDayColonyStats;
-		currTurn.Day++;
-		OnNextTurnStarted?.Invoke();
-		OnFirstTurnStarted?.Invoke();
-		OnFirstTurnStarted = null;
-	}
+    internal void RegisterIOnNextTurnStartedReciever (Action action) {
+        OnNextTurnStarted += action;
+    }
+    internal void RegisterIOnFirstTurnStartedReciever (Action action) {
+        OnFirstTurnStarted += action;
+    }
+    public void NextTurn () {
+        var currTurn = ColonyContext.Current.Turn;
+        affectorsManager.GetTotalColonyStats(out ColonyStats baseStats, out ColonyStats deltaDayStats);
+        currTurn.SetNextTurn(currTurn.DeltaDayColonyStats);
+        OnNextTurnStarted?.Invoke();
+        OnFirstTurnStarted?.Invoke();
+        OnFirstTurnStarted = null;
+    }
 }
 ```
 Simulator is responsible for calling Turn Events such as `OnNextTurnStarted` or `OnFirstTurnStarted`
