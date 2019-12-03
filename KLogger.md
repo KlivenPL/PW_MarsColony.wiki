@@ -7,6 +7,7 @@ public static class KLogger {
 	public static bool LogQuietMessages { get; set; }
 	public static bool LogWhisperMessages { get; set; }
 }
+
 // ILogger.cs
 public interface ILogger {
     bool LogQuietMessages { get; }
