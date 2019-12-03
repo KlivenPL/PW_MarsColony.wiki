@@ -88,6 +88,12 @@ public override AvailableActions[] GetAvailableActions () {
 }
 ```
 ## Calling Actions
+### Before using Actions this method must be called:
+```C#
+ColonyActions.Initalize();
+```
+then
+
 Static actions are called like this:
 ``` C#
 ColonyActions.ExecuteAction<World>(AvailableActions.GenerateNewWorld_Static_User_Paramless, null);
