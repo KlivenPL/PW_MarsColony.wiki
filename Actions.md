@@ -34,25 +34,25 @@ But Actions can be more than that:
 
 [ActionRequirement(AvailableActions.SpawnColonizer_Static_Simulation_Args)]
 private static bool SpawnColonizerRequirement (ref string res) {
-	return ColonyContext.Current.World != null;
+    return ColonyContext.Current.World != null;
 }
 
 [ActionProcedure(AvailableActions.SpawnColonizer_Static_Simulation_Args, null)]
 private static Colonizer SpawnColonizerProcedure (ref string res, Type type) {
-	Colonizer spawnedColonizer = null;
-	if (type == typeof(Engineer)) {
-		spawnedColonizer = new Engineer {
-			BaseColonyStatsAffect = new Business.Stats.ColonyStats(0, 1, 0, 0),
-			DeltaDayColonyStatsAffect = new Business.Stats.ColonyStats(-1, 0, 0, (int)(-2000 * KRandom.Float(0.8f, 1.2f))),
-			Name = KRandom.Name(),
-			Stats = new Business.Colonizers.ColonizerStats(KRandom.Float(80, 110), KRandom.Float(80, 110), KRandom.Float(80, 110), KRandom.Float(80, 110), KRandom.Float(30, 70))
-		};
-	} else {
-	(...)
-	if (spawnedColonizer == null)
-		res = "Invalid Colonizer class was given.";
-
-	return spawnedColonizer;
+    Colonizer spawnedColonizer = null;
+    if (type == typeof(Engineer)) {
+        spawnedColonizer = new Engineer(
+            baseColonyStatsAffect: new Business.Stats.ColonyStats(0, 1, 0, 0),
+            deltaDayColonyStatsAffect: new Business.Stats.ColonyStats( (...) ),
+            stats: new Business.Colonizers.ColonizerStats( (...) ),
+            name: KRandom.Name()
+        );
+    }
+    (...)
+    if (spawnedColonizer == null)
+        res = "Invalid Colonizer class was given.";
+        
+    return spawnedColonizer;
 }
 ```
 Action given above is an **static** action with **parameter** *Type*.  
@@ -64,15 +64,15 @@ Now let's see a **non-static** Action with **Handler**:
 
 [ActionRequirement(AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless)]
 private bool BuildStructureSimpleShelterRequirement (ref string res) {
-	return IsAlive && this.Stats.Efficiency >= 25f;
+    return IsAlive && this.Stats.Efficiency >= 25f;
 }
 
 [ActionProcedure(AvailableActions.BuildStructureSimpleShelter_Handler_User_Paramless, typeof(Engineer))]
 /* Engineer is IActionHandler and becomes a Handler in this Action (because of typeof(Engineer)) */
 private Structure BuildStructureSimpleShelterProcedure (ref string res) {
-	return new Structure {
-		(...)
-	};
+    return new Structure (
+        (...)
+    );
 }
 ```
 **Handler** (stated by non-static Action and `typeof(Engineer)`) is an instance that implements **IActionHandler**.
