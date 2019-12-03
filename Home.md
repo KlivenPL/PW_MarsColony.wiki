@@ -12,7 +12,7 @@ It allows you to create and manage your own colony on the Red Planet.
 ## Building
 0. Use Windows 10,
 1. Clone the repository,
-```bash
+```console
 git clone PW_MarsColony
 cd PW_MarsColony
 explorer .
