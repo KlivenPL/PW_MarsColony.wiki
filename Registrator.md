@@ -4,20 +4,20 @@
 Take a look at `Register()` method:
 ```C#
 public abstract class Registrator : IIdentifiable {
-        (...)
-        protected void Register () {
-            Id = instanceCounter++;
-            if (this is Colonizer) {
-                ColonyContext.Current.Colonizers.Add((Colonizer)this);
-            }
-            if (this is IActionHandler) {
-                ColonyActions.ColonyActions.RegisterHandler((IActionHandler)this);
-            }
-            if (this is IColonyStatsAffector) {
-                Simulator.Current?.affectorsManager.RegisterColonyStatsAffector((IColonyStatsAffector)this);
-            }
+    (...)
+    protected void Register () {
+        Id = instanceCounter++;
+        if (this is Colonizer) {
+            ColonyContext.Current.Colonizers.Add((Colonizer)this);
         }
-        (...)
+        if (this is IActionHandler) {
+            ColonyActions.ColonyActions.RegisterHandler((IActionHandler)this);
+        }
+        if (this is IColonyStatsAffector) {
+            Simulator.Current?.affectorsManager.RegisterColonyStatsAffector((IColonyStatsAffector)this);
+        }
+    }
+    (...)
 }
 ````
 In that method Registrator recognizes inherited object's implemented interfaces and registers it in given Collection. 
@@ -29,15 +29,8 @@ Registrator automatically subscribes to `OnFirstTurnStarted` in its **constructo
 ```C#
 internal Registrator () {
     if (this is IOnFirstTurnStartedRec) {
-        Simulator.Current.OnFirstTurnStarted += ((IOnFirstTurnStartedRec)this).OnFirstTurnStarted;
+        Simulator.Current.RegisterIOnFirstTurnStartedReciever(((IOnFirstTurnStartedRec)this).OnFirstTurnStarted);
     }
 }
 ```
-Reverse process is called in the **finalizer**:
-
-```C#
-~Registrator () {
-     Unregister();
-}
-```
-As well as `OnDestroy()` events (implemented from `IDestructable`).
+Unregistering is called by `OnDestroy()` events (implemented from `IDestructable`).
