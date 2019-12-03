@@ -4,7 +4,7 @@
 ## About
 
 
-Mars colony is an oversimplified Mars base building simulator written in C#.  
+Mars colony is an oversimplified Mars base building turn-based simulator written in C#.  
 It allows you to create and manage your own colony on the Red Planet.
 
 ---
