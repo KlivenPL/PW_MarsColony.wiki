@@ -1,7 +1,6 @@
 # **Wiki**
 
-## [Home](https://github.com/KlivenPL/PW_MarsColony/wiki)
-
+* [Get Started](https://github.com/KlivenPL/PW_MarsColony/wiki)
 # **The idea**  
 * [Idea map](https://github.com/KlivenPL/PW_MarsColony/wiki/Idea-map)
 * [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
