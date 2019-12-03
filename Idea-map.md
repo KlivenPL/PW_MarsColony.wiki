@@ -6,7 +6,7 @@ Everything is related to itself and depends on each other.
 Following diagram illustrates those dependencies
   
   
-<img src="https://github.com/KlivenPL/PW_MarsColony/blob/master/Wiki/images/MemoryMap.png" width="800">
+<img src="https://github.com/KlivenPL/PW_MarsColony/raw/master/Wiki/images/MemoryMap.png" width="800">
 
 Consider curved arrows pointing main Mars Colony elements to each other.
 
