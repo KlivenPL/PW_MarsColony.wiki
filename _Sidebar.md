@@ -17,11 +17,11 @@
 * [ColonyContext](https://github.com/KlivenPL/PW_MarsColony/wiki/ColonyContext)  
 * [Registrator](https://github.com/KlivenPL/PW_MarsColony/wiki/Registrator)  
 * [Actions](https://github.com/KlivenPL/PW_MarsColony/wiki/Actions)  
-* [Stats and Affectors](https://github.com/KlivenPL/PW_MarsColony/wiki/Stats-ans-Stats-Affectors)
+* [Stats and Affectors](https://github.com/KlivenPL/PW_MarsColony/wiki/Stats-and-Stats-Affectors)
 * [Simulator](https://github.com/KlivenPL/PW_MarsColony/wiki/Simulator)
 ### Helper classes and interfaces
 * [KRandom](https://github.com/KlivenPL/PW_MarsColony/wiki/KRandom)
 * [KLogger](https://github.com/KlivenPL/PW_MarsColony/wiki/KLogger)
 # **Testing**  
-* [Automatic tests]()  
+* [Simplified Gameplay](https://github.com/KlivenPL/PW_MarsColony/wiki/Simplified-Gameplay)  
 * [Database tests]()  
