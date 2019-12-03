@@ -1,5 +1,6 @@
 # **Welcome to Mars Colony wiki**
-<img src="https://github.com/KlivenPL/PW_MarsColony/blob/master/Wiki/images/MarsCity.jpg" alt="colony image" width="1000">
+<img src="https://github.com/KlivenPL/PW_MarsColony/blob/master/Wiki/images/MarsCity2.jpg" alt="colony image" width="1000">
+
 ## About
 
 
