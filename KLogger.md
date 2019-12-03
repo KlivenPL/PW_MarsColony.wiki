@@ -19,5 +19,7 @@ public interface ILogger {
 }
 ```
 which logs the messages and errrors to the Console.
+
 You can turn on and off QuietMessages and WhisperMessages logging.
+
 You can create your own *N*Logger by creating a class that implements `ILogger` and, for example, print output to the file.
