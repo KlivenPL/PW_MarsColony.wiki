@@ -18,6 +18,7 @@
 * [Actions](https://github.com/KlivenPL/PW_MarsColony/wiki/Actions)  
 * [Stats and Affectors](https://github.com/KlivenPL/PW_MarsColony/wiki/Stats-ans-Stats-Affectors)
 * [Simulator](https://github.com/KlivenPL/PW_MarsColony/wiki/Simulator)
+* [ColonyContext](https://github.com/KlivenPL/PW_MarsColony/wiki/ColonyContext)  
 ### Helper classes and interfaces
 * [KRandom](https://github.com/KlivenPL/PW_MarsColony/wiki/KRandom)
 * [KLogger](https://github.com/KlivenPL/PW_MarsColony/wiki/KLogger)
