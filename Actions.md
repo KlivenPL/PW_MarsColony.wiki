@@ -80,6 +80,7 @@ private Structure BuildStructureSimpleShelterProcedure (ref string res) {
 Every handler is able to perform specific Actions, returned in implemented `GetAvailableActions` collection of `AvailableActions` enum: 
 ```C#
 // Engineer.cs
+
 public override AvailableActions[] GetAvailableActions () {
     // return all available Actions for IActionHandler here
     return base.GetAvailableActions().Concat(new AvailableActions[] {
