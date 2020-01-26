@@ -13,8 +13,8 @@ Each of them have their basic properties:
 
 and needs:
 * Hunger
-* Space
-* Comfort
+* ~~Space~~ (turned out to be redundant, as Colony Stats already has Population Limit)
+* Comfort (Exists in *code* but not used in simulation. May be used in future.)
 
 In order to keep your colony alive, you have to take care of them.  
 **Otherwise you lose.**  
@@ -25,3 +25,12 @@ There are 3 basic classes of Colonizers
 * Scientist
 
 Each of them can have their specific abilities, beside of casual colony-related tasks.
+
+### Engineer
+* Builds and repairs **Structures**
+
+### Explorer
+* Explores the Mars and finds **Unexamined Samples** and **Maps**
+
+### Scientist
+* Examines **Unexamined Samples** using **Research Station** to discover **Blueprints**
