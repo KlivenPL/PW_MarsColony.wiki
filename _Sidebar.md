@@ -6,7 +6,7 @@
 * [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers)  
 * [Structures](https://github.com/KlivenPL/PW_MarsColony/wiki/Structures)  
 * [Equipment](https://github.com/KlivenPL/PW_MarsColony/wiki/Equipment)  
-* [Resources](https://github.com/KlivenPL/PW_MarsColony/wiki/Resources)  
+* [Items](https://github.com/KlivenPL/PW_MarsColony/wiki/Items)  
 
 # **The code**  
 ### General
