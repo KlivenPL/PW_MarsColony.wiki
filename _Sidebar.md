@@ -24,3 +24,5 @@
 # **Testing**  
 * [Simplified Gameplay](https://github.com/KlivenPL/PW_MarsColony/wiki/Simplified-Gameplay)  
 * [Testing features](https://github.com/KlivenPL/PW_MarsColony/wiki/Testing-features)  
+
+## [Summary](https://github.com/KlivenPL/PW_MarsColony/wiki/Summary)  
