@@ -11,5 +11,5 @@ Following diagram illustrates those dependencies
 Consider curved arrows pointing main Mars Colony elements to each other.
 
 Without [Structures](https://github.com/KlivenPL/PW_MarsColony/wiki/Structures),
- [Equipment](https://github.com/KlivenPL/PW_MarsColony/wiki/Equipment),
+ ~~Equipment~~,
  and ~~Resources~~ [Items](https://github.com/KlivenPL/PW_MarsColony/wiki/Items) [Colonizers](https://github.com/KlivenPL/PW_MarsColony/wiki/Colonizers) cannot exist. None of them can exist without the other. Think about that...
